@@ -17,6 +17,7 @@ from chunter.training.common import DATA, PIECES
 
 
 def whole(x):
+    """To whole numbers, and off the graphics card."""
     return x.detach().round().int().cpu().numpy()
 
 

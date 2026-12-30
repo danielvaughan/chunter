@@ -72,6 +72,7 @@ class Page(HTMLParser):
 
 
 def parse(text):
+    """What's written on a page, without the page."""
     page = Page()
     page.feed(text)
     page.flush()
@@ -90,6 +91,7 @@ def said_by_script(text):
 
 
 def sentences(text):
+    """Cut a paragraph into sentences, with the curly marks made plain."""
     text = re.sub(r"\(The picture: (.*?)\)", r" \1 ", text).translate(str.maketrans(PLAIN))
     return [s.strip() for s in re.split(r"(?<=[.!?])[\"')]*\s+(?=[\"'(]*[A-Z0-9])", text) if s.strip()]
 

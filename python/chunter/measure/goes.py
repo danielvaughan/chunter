@@ -44,6 +44,7 @@ def plain(text):
 
 
 def sentences(text):
+    """Each sentence, plain: no capitals and no marks."""
     return [" ".join(plain(s)) for s in re.split(r"(?<=[.?!])\s+", text)]
 
 

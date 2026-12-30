@@ -38,6 +38,7 @@ It says things like this. The first two words are mine, and the rest's Chunter:
 - [How I measured it, and made it quicker](#how-i-measured-it-and-made-it-quicker)
 - [What didn't work](#what-didnt-work)
 - [How the code is laid out](#how-the-code-is-laid-out)
+- [What isn't here](#what-isnt-here)
 - [Build the tape yourself](#build-the-tape-yourself)
 - [Licence](#licence)
 - [Who I learned from](#who-i-learned-from)
@@ -181,7 +182,7 @@ turns them into tables                          |
                     build/chunter.tap ----> has to be the same as chunter.tap
 ```
 
-**No code's made by a program.** All the Z80 is in `spectrum/src/`, and it's kept by hand. Python only makes numbers: tables, addresses, sizes and the list the loader reads. They go in `build/`, which isn't kept.
+**All the Z80's kept by hand,** in `spectrum/src/`. None of it's made by a program. Python makes the numbers it needs: tables, addresses, sizes and the list the loader reads. They go in `build/`, which isn't kept. There's one bit of code Python does write, and that's the line of BASIC at the front of the tape that starts it off, in [tape.py](python/chunter/tape.py): `10 CLEAR 24063: LOAD ""CODE: RANDOMIZE USR` and where to start.
 
 ```text
 chunter.tap              the tape to play with. It's the same file as on my site
@@ -219,6 +220,14 @@ docs/pictures/           the pictures on this page
 
 **Where's the first Chunter?** On [a branch of its own](https://github.com/danielvaughan/chunter/tree/v1.0), with its code, its numbers, its tape and how to build it. It's five times slower and guesses a bit better. What it measured is in [results/first-chunter/](results/first-chunter/), so the two can sit side by side here.
 
+## What isn't here
+
+- **The teachers and what they made up.** They're big, and `lessons.sh` makes them.
+- **Seven paragraphs of my words,** in the copy that's for reading. They name where I work. They're still in the numbers the programs use, because the tape's word list is made from them.
+- **The switches I used for trying things.** Each quicker way of doing something could be turned off, to time it on its own. The winners are just the code now, and the switches are in [the history](https://github.com/danielvaughan/chunter/tree/a7c7fef/chunter2).
+- **What the readers and testers wrote.** Only the scores are here.
+- **My site's own list of private words to stop.** You can give [goes.py](python/chunter/measure/goes.py) one of yours, in a file called `never.txt`. The rude words in there and in `salt.py` are turned round by 13 letters, so nobody has to read them by accident.
+
 ## Build the tape yourself
 
 You need:
@@ -253,14 +262,6 @@ python -m chunter.measure.hotspots             # where the time goes
 **To make the model as well** you need [PyTorch](https://pytorch.org/) (I used 2.14.1): `pip install torch`. [d24.pt](model/d24.pt) is Chunter 2 as it was when it finished learning, before it was turned into whole numbers. `DEV=cpu python -m chunter.training.export model/d24.pt build/again.npz` turns it into a model that makes the very same tape, and you don't need a graphics card. [lessons.sh](python/lessons.sh) does everything from nothing, and you'll want one for that. It won't come out exactly like mine, because a graphics card doesn't add up in the same order twice.
 
 **If you want to change it,** [CONTRIBUTING.md](CONTRIBUTING.md) is short, and [CHANGELOG.md](CHANGELOG.md) says what's different between the two Chunters.
-
-**What isn't here:**
-
-- **The teachers and what they made up.** They're big, and `lessons.sh` makes them.
-- **Seven paragraphs of my words,** in the copy that's for reading. They name where I work. They're still in the numbers the programs use, because the tape's word list is made from them.
-- **The switches I used for trying things.** Each quicker way of doing something could be turned off, to time it on its own. The winners are just the code now, and the switches are in [the history](https://github.com/danielvaughan/chunter/tree/a7c7fef/chunter2).
-- **What the readers and testers wrote.** Only the scores are here.
-- **My site's own list of private words to stop.** You can give [goes.py](python/chunter/measure/goes.py) one of yours, in a file called `never.txt`. The rude words in there and in `salt.py` are turned round by 13 letters, so nobody has to read them by accident.
 
 ## Licence
 

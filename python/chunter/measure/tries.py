@@ -28,6 +28,7 @@ KEPT_MODEL = paths.BUILD / "tries" / "kept.npz"
 
 
 def rulers():
+    """The rules I wrote down before I started. Nothing in here changes them."""
     return json.loads((paths.TRIES / "rulers.json").read_text())
 
 
@@ -65,6 +66,7 @@ def wins(kind, before, after):
 
 
 def log(entry):
+    """Write a try on the end of the list, whether it won or not."""
     entry["at"] = time.strftime("%H:%M")
     line = json.dumps(entry)
     with LOG.open("a") as file:
@@ -73,6 +75,7 @@ def log(entry):
 
 
 def keep(numbers, after):
+    """This one won, so it's what the next one has to beat."""
     KEPT.write_text(json.dumps(after, indent=1))
     if numbers != KEPT_MODEL:
         shutil.copy(numbers, KEPT_MODEL)

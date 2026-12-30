@@ -19,6 +19,7 @@ START = "The moon"
 
 
 def save(figure, name):
+    """Put a drawing in docs/pictures."""
     figure.savefig(paths.PICTURES / f"{name}.png", dpi=110, bbox_inches="tight", pad_inches=0.2)
     plt.close(figure)
     print("drew", name)

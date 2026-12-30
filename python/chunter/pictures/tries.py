@@ -27,6 +27,7 @@ THIN = {"arrowstyle": "-", "color": GREY, "lw": 0.8}
 
 
 def every_try():
+    """The first few I did by hand, and then the rest, in order."""
     return [json.loads(line) for name in ("hand.jsonl", "tries.jsonl") for line in (paths.TRIES / name).read_text().splitlines()]
 
 
