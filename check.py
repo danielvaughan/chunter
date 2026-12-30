@@ -7,7 +7,7 @@ with tempfile.TemporaryDirectory() as t:
     t=pathlib.Path(t)
     for f in H.iterdir():
         if f.is_file() and f.suffix in(".py",".asm",".npz",".json"):shutil.copy(f,t)
-    shutil.copy(H.parent/"words/tok768.json",t)
+    shutil.copy(H/"words/tok768.json",t)
     run=lambda *a:subprocess.run([sys.executable,*a],cwd=t,capture_output=True,text=True)
     r=run("make.py","chunter.npz");print(r.stdout.strip()[-200:] or r.stderr)
     if not (t/"chunter.tap").exists() or (t/"chunter.tap").read_bytes()!=(H/"chunter-1.tap").read_bytes():bad.append("the tape isn't the one that's here")

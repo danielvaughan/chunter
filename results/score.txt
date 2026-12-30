@@ -1,6 +1,5 @@
-bits a letter              first Chunter  Chunter 2
-the half I chose against          1.6889     1.7528
-the other half                    1.7319     1.8001
-both                              1.7125     1.7773
-signs: the first 276,480; Chunter 2 37,901 that aren't nought, out of 284,160
-bytes in Chunter 2: 1184 rows of 50 for the signs, and 18,432 for what the pieces look like: 77,632
+bits a letter
+the first half                1.6889
+the other half                1.7319
+both                          1.7125
+signs: 276,480

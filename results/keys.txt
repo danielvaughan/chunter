@@ -1,9 +1,0 @@
-missed 38 held 2 tok 0 full 0
-. tapped 40 times for 60.0 ms: it waited 39
-. tapped in 5 slow pieces: it waited 5
-. F-19: 12 goes with SPACE tapped while it read: it waited after the first piece 12 times; first piece later by at most 0.0 s, the middle -0.0
-. F-18: 12 goes that ended, SPACE tapped within 0.3 s of the end, before or after: it wrote on past it 0 times
-. sound: 12 goes, right in 12
-looked 38 different 0
-screens 115 different 0
-screens 80 different 0

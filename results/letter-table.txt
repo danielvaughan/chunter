@@ -1,5 +1,0 @@
-3 letters back: 2.0302 bits a letter, 53000 bytes | cut to 80,000: 2.0302, 53000 | cut to 96,064: 2.0302, 53000
-4 letters back: 1.9249 bits a letter, 145370 bytes | cut to 80,000: 1.9790, 80000 | cut to 96,064: 1.9474, 96062
-5 letters back: 1.9473 bits a letter, 313884 bytes | cut to 80,000: 2.0305, 79998 | cut to 96,064: 2.0018, 96062
-6 letters back: 2.0331 bits a letter, 566958 bytes | cut to 80,000: 2.0667, 80000 | cut to 96,064: 2.0444, 96062
-7 letters back: 2.1410 bits a letter, 902554 bytes | cut to 80,000: 2.0792, 79998 | cut to 96,064: 2.0599, 96064

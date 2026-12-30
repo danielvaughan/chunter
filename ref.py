@@ -6,7 +6,7 @@ NOT="tits god god's kiss beer dead".split()    # I've used them all, about birds
 def data():
     """words/tok768.json: the pieces, and my words cut into them. The words themselves are read back out of the pieces, so they're only kept once"""
     import os
-    H=os.path.dirname(os.path.abspath(__file__));f=next(p for p in ("tok768.json",H+"/tok768.json",H+"/../words/tok768.json") if os.path.exists(p));D=json.load(open(f))
+    H=os.path.dirname(os.path.abspath(__file__));f=next(p for p in (H+"/tok768.json",H+"/words/tok768.json") if os.path.exists(p));D=json.load(open(f))
     for k in ("train","held"):D[k+"_text"]=[dec("".join(D["pieces"][i] for i in p))[1:] for p in D[k]]
     return D
 def lexkeys(D):

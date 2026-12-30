@@ -1,7 +1,0 @@
-4000 goes, 116368 words
-careful | sentences 3224 mine word for word 0.2% | of the ones four words or more 0.1% | longest lift: middle 4 most 8 | off the list 0
-ordinary | sentences 2600 mine word for word 0.3% | of the ones four words or more 0.1% | longest lift: middle 4 most 7 | off the list 0
-daft | sentences 2147 mine word for word 0.2% | of the ones four words or more 0.1% | longest lift: middle 3 most 7 | off the list 0
-no-go: Counter()
-have a look: Counter()
-altogether: 7,971 whole sentences, 19 of them mine word for word, and the longest bit of mine it lifted was 8 words

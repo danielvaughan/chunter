@@ -1,6 +1,6 @@
 """export.py STUDENT.pt OUT.npz: out of floating point and into whole numbers, and prove nothing changed: the held-back score both ways."""
 import sys,os,json,math,torch,numpy as np
-sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","chunter2"))
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),".."))
 from ref import *
 d=torch.load(sys.argv[1],map_location="cpu");m=d["m"];V=d["V"];D=data() if V==768 else json.load(open(f"tok{V}.json"));tn=lambda w:w.clamp(-1.5,1.5).round().clamp(-1,1).int().numpy()
 rb=lambda b:(b*16).round().int().numpy();tau=float(m["t"].exp());S=lexkeys(D)

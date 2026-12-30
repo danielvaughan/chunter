@@ -1,3 +1,1 @@
 the first Chunter: 2,921,188 T-states a piece, 0.824 seconds
-Chunter 2:         578,940 T-states a piece, 0.163 seconds
-over sixteen starts: 636 pieces, the middle one 0.157 s, 14 over 0.25 s, 5 over 0.4 s, the slowest 0.82 s

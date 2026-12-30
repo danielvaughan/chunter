@@ -4,7 +4,7 @@ import torch.nn as nn,torch.nn.functional as F
 torch.backends.cuda.matmul.allow_tf32=True;torch.set_float32_matmul_precision("high");import os;dev=os.environ.get("DEV","cuda");_ld=torch.load;torch.load=lambda f,*a,**k:_ld(f,*a,**{**k,"map_location":dev})
 def words(V):
     if V==768:
-        sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent/"chunter2"));from ref import data
+        sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent));from ref import data
         return data()
     return json.load(open(f"tok{V}.json"))
 A=dict(a.split("=") for a in sys.argv if "=" in a and ":" not in a);V=int(A.get("V",768));D=words(V);PL=torch.tensor([len(p) if p not in("\0","^") else 0 for p in D["pieces"]],device=dev)
