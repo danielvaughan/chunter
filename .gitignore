@@ -1,30 +1,8 @@
-__pycache__/
-# made again by every build
-blks.inc
-blocks.inc
-rowcode.inc
-sizes.inc
-sizes2.inc
-text.inc
-act.bin
-exp.bin
-hot.bin
-cold.bin
-tables.bin
-hotq.asm
-hotw.asm
-hotk.asm
-facek.asm
-*.sym
-chunter2/chunter2.tap
-chunter2/kept.json
-chunter2/try-*/
-chunter2/m-*.npz
-# made by the lessons, and big
-teach/teacher*.pt
-teach/dream*.pt
-teach/u1.pt
-teach/*-again.*
-teach/corpus-raw.json
-never.txt
+# everything a build, a check or a lesson makes
+/build/
 .venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+# a list of your own private words, for chunter.measure.goes
+never.txt

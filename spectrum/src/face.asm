@@ -1,4 +1,5 @@
-; ---------------- its face ----------------
+; face.asm: its face
+;
 ; Chunter's a little robot at the top right. Nothing on its face is made up: the eyes say how sure it was of the last piece
 ; (wide when it was sure, looking down at what it nearly said when it wasn't), the dial on its chest says the same, the mouth's
 ; the shape of the piece's last vowel, the grille lights up while it hums, the aerial flashes while it's working it out, and the
@@ -150,7 +151,7 @@ flight: ld ($5800+FC+3),a               ; the aerial
         ret
 ; face0: it's working
 face0:  ld a,$82                        ; red, flashing: the Spectrum does the flashing, it costs nothing
-        jp flight                       ; the mouth and the grille stay as the last piece left them, or you'd never see them (asset review, round 2)
+        jp flight                       ; the mouth and the grille stay as the last piece left them, or you'd never see them
 ; fsync: after going back or a swap, what it said and how sure it was come back off the history page, so the face says the same as the board
 fsync:  call here
         ld l,Q+2
@@ -168,6 +169,7 @@ fsync:  call here
 faceS:  ld a,1
         ld ($5800+FC+3),a
         ld ($5800+FC+4),a
+        ld a,(snd)                      ; the grille's lit only when it really hums
         call fgrill
         ld a,(pcts)
         ld e,a
@@ -258,5 +260,5 @@ faceE:  ld a,6
         call fgrill
 faceW:  ld a,1
         jp flight
-rbr:    db 0
-rbc:    db 0
+rbr:    db 0                            ; robot: which row
+rbc:    db 0                            ; robot: which column

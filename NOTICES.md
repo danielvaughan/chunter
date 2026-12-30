@@ -2,7 +2,7 @@
 
 ## The dice
 
-The lines after `dice:` in `chunter2/hot2.asm` and `chunter2/chunter.asm` (and so in `chunter2/chunter2.asm`, which is made from them) are John Metcalf's 16-bit xorshift for the Z80, from [his page](http://www.retroprogramming.com/2017/07/xorshift-pseudorandom-numbers-in-z80.html). Only where the seed's kept is different. The page doesn't say what you may do with them. They aren't covered by the licence in this repository.
+The lines after `dice:` in `spectrum/src/dice.asm` are John Metcalf's 16-bit xorshift for the Z80, from [his page](http://www.retroprogramming.com/2017/07/xorshift-pseudorandom-numbers-in-z80.html). Only where the seed's kept is different. The page doesn't say what you may do with them. They aren't covered by the licence in this repository.
 
 HippoGPT has the same lines, called `xrnd`, in `src/z80/ui.asm`, and says they're his too. I read HippoGPT before I wrote Chunter, so here's its notice as well. Nothing else in here is out of it.
 
