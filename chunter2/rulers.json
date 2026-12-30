@@ -1,0 +1,13 @@
+{
+ "written": "30 December 2026, 08:46, before the loop scored anything. The loop reads this and never writes it.",
+ "speed_go": ["The moon", 555, 1, 25],
+ "match_goes": "want2.py's sixteen starts and seeds, sixty pieces each at most",
+ "held_scored": "the first half of the held-back pieces (held_ids order): the loop's score",
+ "held_sealed": "the second half: never scored by the loop, looked at only at the end",
+ "keep_engine_if": "same as Python on every piece, and at least 1.0 per cent fewer T-states a piece",
+ "keep_model_if": "same as Python on every piece, and the scored half's bits a letter at least 0.005 lower, and no more than 5 per cent more T-states a piece",
+ "engine_margin": 0.01,
+ "model_margin_bits": 0.005,
+ "model_slower_allowed": 0.05,
+ "stop_after_rounds_with_no_win": 3
+}
