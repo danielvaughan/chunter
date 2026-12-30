@@ -1,8 +1,8 @@
 # Chunter
 
-[![Joo smiling, beside Chunter's yellow robot off the Spectrum's screen, and the words: a language model on the Spectrum. There's a play mark in the middle: press it for the film](docs/pictures/film.jpg)](https://youtu.be/BpkzqRHH7yE)
+[![Joo smiling, beside Chunter's yellow robot off the Spectrum's screen, and the words: a language model on the Spectrum. There's a play mark in the middle: press it for the film](docs/pictures/film.jpg)](https://youtu.be/FwfB8AZqLA8)
 
-[Watch: what Chunter is, and how I made it quicker (6 min)](https://youtu.be/BpkzqRHH7yE)
+[Watch: what Chunter is, and how I made it quicker (6 min)](https://youtu.be/FwfB8AZqLA8)
 
 ## [Play Chunter in your browser](https://danielvaughan.com/joos-portfolio/play/tape.html?chunter)
 
