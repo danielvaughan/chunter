@@ -13,3 +13,4 @@ A=ref.load(H+"/../first-chunter/chunter.npz");B=ref2.load(H+"/chunter2.npz");pri
 for name,k in(("the half I chose against",slice(0,n)),("the other half",slice(n,None)),("both",slice(None))):
     d=dict(D,held=D["held"][k],held_text=D["held_text"][k]);print(f"{name:26} {first(A,d):13.4f}  {ref2.held(B,d)[0]:9.4f}")
 kept=sum(int((x!=0).sum()) for x in(B.C,B.G,B.O,B.Q));print(f"signs: the first {sum(x.size for x in(A.C,A.G,A.O)):,}; Chunter 2 {kept:,} that aren't nought, out of {sum(x.size for x in(B.C,B.G,B.O,B.Q)):,}")
+rows=len(B.C)+len(B.G)+len(B.O)+len(B.Q);print(f"bytes in Chunter 2: {rows} rows of 50 for the signs, and {B.E.size//2:,} for what the pieces look like: {rows*50+B.E.size//2:,}")

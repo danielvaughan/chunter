@@ -1,6 +1,6 @@
 # Chunter
 
-[![Joo at a wooden table, typing on a dark grey Spectrum, with Chunter writing on an old telly. There's a play mark in the middle: press it for the film](pictures/film.jpg)](https://youtu.be/BpkzqRHH7yE)
+[![Joo smiling, beside Chunter's yellow robot off the Spectrum's screen, and the words: what it nearly said. There's a play mark in the middle: press it for the film](pictures/film.jpg)](https://youtu.be/BpkzqRHH7yE)
 
 [Watch: what Chunter is, and how I made it quicker (6 min)](https://youtu.be/BpkzqRHH7yE)
 
@@ -130,15 +130,15 @@ I split the kept-back writing in two. I scored my changes on the first half only
 
 ![Every try in order. Seconds a piece drops from 0.82 to 0.21 with the new engine, then to 0.16. Bits a letter goes up from 1.69 to 1.75 and stays there](pictures/tries.png)
 
-With the rules in place I tried 17 things: 5 were kept and 12 weren't. They're all in [tries.md](chunter2/tries.md), and the raw numbers are in [tries.jsonl](chunter2/tries.jsonl) and [hand.jsonl](chunter2/hand.jsonl).
+With the rules in place I put 17 things through them: 5 were kept and 12 weren't. Three of the five I'd already made and timed by hand, so that was measuring them again properly. (`rulers.json` says it was written at 08:46, and the first tries say 08:43. The clock time I typed in it was wrong. The file was saved at 08:43, just before them.) They're all in [tries.md](chunter2/tries.md), and the raw numbers are in [tries.jsonl](chunter2/tries.jsonl) and [hand.jsonl](chunter2/hand.jsonl).
 
-**Is it any better than something simple?** Yes, a bit. I made a plain table of which letters come after which, in 96,064 bytes, which is more than its signs and pieces take up. The best one that size gets 1.947 ([letter-table.txt](results/letter-table.txt)), and Chunter 2 gets 1.777 on the same writing ([score.txt](results/score.txt)). It isn't quite a fair race: the table only read my words, and Chunter had what the teachers made up as well.
+**Is it any better than something simple?** Yes, a bit. I made a plain table of which letters come after which, in 96,064 bytes. That's more room than Chunter 2's signs and pieces take up, which is 77,632 ([score.txt](results/score.txt)). The best table that size gets 1.947 ([letter-table.txt](results/letter-table.txt)), and Chunter 2 gets 1.777 on the same writing ([score.txt](results/score.txt)). It isn't quite a fair race: the table only read my words, and Chunter had what the teachers made up as well.
 
 **Does it just copy me?** Hardly ever. In 4,000 goes it wrote 7,971 whole sentences, and 19 were mine word for word ([goes.txt](results/goes.txt)). The longest bit of mine it lifted was eight words.
 
 ## What didn't work
 
-- **It guesses a little worse than the first one.** Leaving so many signs out costs something, and I haven't mended it. Teaching it for longer got 0.0046, and my line was 0.005, so it didn't stay ([tries.md](chunter2/tries.md)).
+- **It guesses a little worse than the first one.** It's 1.753 against 1.689 on the half I chose against, and 1.800 against 1.732 on the other half ([score.txt](results/score.txt)). Leaving so many signs out costs something, and I haven't mended it. Teaching it for longer got 0.0046, and my line was 0.005, so it didn't stay ([tries.md](chunter2/tries.md)).
 - **You can tell it isn't me.** I mixed twenty of its sentences with twenty of mine. A reader got 36 of the 40 right, and 38 with the first Chunter ([cold-read.json](results/cold-read.json)). I'd have called 26 or fewer a pass. The readers were other AIs, and no person's done it yet.
 - **It's never run on a real 128.** Only in an emulator and a simulator.
 - **Some pieces are slow.** Of 636, 14 took over a quarter of a second, and the slowest took 0.82 ([speed.txt](results/speed.txt)). That's when the word list keeps turning down what the dice picked.
@@ -223,17 +223,17 @@ The drawings need matplotlib (`.venv/bin/pip install matplotlib`). Then it's `.v
 
 [MIT Non-Commercial](LICENSE). You can use it, change it and share it for free, as long as you keep the notice with it, and it isn't for making money. It covers the code, the model's numbers, the tape, and my words and pictures in here. It isn't one of the standard licences GitHub knows, so the page says "Other".
 
-It doesn't cover the few lines that throw the dice. Those are John Metcalf's (see below).
+It doesn't cover the few lines that throw the dice. Those are John Metcalf's, and [NOTICES.md](NOTICES.md) says so properly.
 
 ## Who I learned from
 
 I'm not the first to do this.
 
-- **[HippoGPT](https://github.com/Chegleyev/HippoGPT)**, by Discourage (MIT), was on the 128K Spectrum before me. Ideas only: whole numbers all the way, a Python copy that has to match exactly, a dice with a table of chances, and sharing a model out over the banks.
+- **[HippoGPT](https://github.com/Chegleyev/HippoGPT)**, by Discourage (MIT), was on the 128K Spectrum before me. Ideas only, apart from the dice below: whole numbers all the way, a Python copy that has to match exactly, a dice with a table of chances, and sharing a model out over the banks.
 - **[c64-llm](https://github.com/ediril/c64-llm)**, by Emrah Diril (MIT), is for the Commodore 64. Ideas only: signs that are just -1, 0 and 1, looked up in bunches (the first Chunter does that, in fives), and a list of known words.
 - **[Z80-μLM](https://github.com/HarryR/z80ai)**, by Harry R, chats on any Z80. I didn't use anything out of it.
 - **[Build a Large Language Model (From Scratch)](https://sebastianraschka.com/llms-from-scratch/)**, by Sebastian Raschka. How the film tells it, one step at a time with the same start all the way through, I learned from there. None of its words, code or pictures are here.
-- **The dice** is a quick way of mixing a number up so it looks like luck. It's called a xorshift, and George Marsaglia thought of it. The few lines of Z80 that do it (`dice:` in [hot2.asm](chunter2/hot2.asm) and [chunter.asm](chunter2/chunter.asm)) are [John Metcalf's](http://www.retroprogramming.com/2017/07/xorshift-pseudorandom-numbers-in-z80.html), and not mine.
+- **The dice** is a quick way of mixing a number up so it looks like luck. It's called a xorshift, and George Marsaglia thought of it. The few lines of Z80 that do it (`dice:` in [hot2.asm](chunter2/hot2.asm) and [chunter.asm](chunter2/chunter.asm)) are [John Metcalf's](http://www.retroprogramming.com/2017/07/xorshift-pseudorandom-numbers-in-z80.html), and not mine. HippoGPT uses the same ones, so its notice is in [NOTICES.md](NOTICES.md).
 - **Going back to have what it nearly said** was an idea from Astra, who's another AI.
 
 ## Questions I've still got
