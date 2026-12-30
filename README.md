@@ -1,6 +1,6 @@
 # Chunter
 
-[![Joo smiling, beside Chunter's yellow robot off the Spectrum's screen, and the words: a language model on the Spectrum. There's a play mark in the middle: press it for the film](docs/pictures/film.jpg)](https://youtu.be/FwfB8AZqLA8)
+[![Joo at her desk at night, chin on her hand, beside Chunter's yellow robot lit up on an old television, and the words: a language model on the Spectrum. There's a play mark in the middle: press it for the film](docs/pictures/film.jpg)](https://youtu.be/FwfB8AZqLA8)
 
 [Watch: what Chunter is, and how I made it quicker (6 min)](https://youtu.be/FwfB8AZqLA8)
 
