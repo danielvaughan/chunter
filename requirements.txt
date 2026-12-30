@@ -1,3 +1,7 @@
+# what I used, exactly. Python 3.12 or newer
 numpy==2.6.0
 pillow==13.0.0
+matplotlib==3.11.2
+pytest==9.2.0
+# the simulator. The tests need the part of it that's in C, so have a C compiler
 skoolkit==10.1

@@ -148,7 +148,8 @@ def pack(model):
     packed.files["pieces.bin"] = letters
 
     history = (TOP >> 8) + (len(model.words) + 255) // 256  # the first page of bank 7 after the word list
-    sizes = dict(N=model.n, M=across, V=model.V, KD=model.K, GK=int(model.gk), GL=model.gl, HISTP=history, HN=256 - history, SALT=words.SALT)
+    sizes = {"N": model.n, "M": across, "V": model.V, "KD": model.K, "GK": int(model.gk), "GL": model.gl}
+    sizes |= {"HISTP": history, "HN": 256 - history, "SALT": words.SALT}
     packed.files["sizes.inc"] = "".join(f"{name:7} equ {value}\n" for name, value in sizes.items())
 
     counts = {"C": model.n, "G": model.n, "Q": model.K} | {f"D{d}": n for d, (_, n) in enumerate(model.drawers)}
