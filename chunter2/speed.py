@@ -1,4 +1,4 @@
-"""speed.py: how long a piece takes, in the simulator, with the telly holding up memory the way a real 128 does. Run make2.py chunter2.npz first, and make.py chunter.npz in first-chunter for the first one.
+"""speed.py: how long a piece takes, in the simulator, with the telly holding up memory the way a real 128 does. Run make2.py chunter2.npz first.
 The speed go is the one in rulers.json: "The moon", dice 555, ordinary, from the first piece to the 25th. Then the sixteen starts that want2.py has, for how slow the slow ones are."""
 import sys,os
 from concurrent.futures import ProcessPoolExecutor
@@ -12,10 +12,6 @@ def go(a):
 def one(m):
     m.go("The moon",555,1);T=[m.to("picked") for _ in range(25)];return (T[-1]-T[0])/24
 if __name__=="__main__":
-    F=H+"/../first-chunter/"
-    if os.path.exists(F+"chunter.sym"):
-        sys.path.insert(0,F);import sim;w=os.getcwd();os.chdir(F);a=one(sim.Machine());os.chdir(w);print(f"the first Chunter: {a:,.0f} T-states a piece, {a/S:.3f} seconds")
-    else:print("(the first one isn't built, so it isn't timed: python3 make.py chunter.npz in first-chunter)")
     b=one(Machine(H+"/chunter2.tap",sym=H+"/chunter2.sym"));print(f"Chunter 2:         {b:,.0f} T-states a piece, {b/S:.3f} seconds")
     with ProcessPoolExecutor() as x:L=sorted(q for r in x.map(go,G) for q in r)
     print(f"over sixteen starts: {len(L)} pieces, the middle one {L[len(L)//2]:.3f} s, {sum(q>.25 for q in L)} over 0.25 s, {sum(q>.4 for q in L)} over 0.4 s, the slowest {L[-1]:.2f} s")

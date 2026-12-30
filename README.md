@@ -87,7 +87,7 @@ It did its practice in the same whole numbers the Spectrum uses. So nothing chan
 
 ![Two lines going down as the lessons go on. Chunter 2 stops a little higher, so a little worse, than the first one](pictures/learning.png)
 
-(The lines are from [first-chunter-log.txt](teach/first-chunter-log.txt) and [chunter2-log.txt](teach/chunter2-log.txt). Both drop at the very end, because the nudges get smaller and smaller.)
+(The lines are from [training-log.txt](results/first-chunter/training-log.txt) and [chunter2-log.txt](teach/chunter2-log.txt). Both drop at the very end, because the nudges get smaller and smaller.)
 
 ## How it fits on a Spectrum
 
@@ -179,18 +179,12 @@ Then the checks, still in `chunter2`:
 ```sh
 ../.venv/bin/python check2.py                  # builds it again, then the Spectrum against Python, and with keys pressed
 ../.venv/bin/python score.py                   # how good
-../.venv/bin/python speed.py                   # how quick. To time the first one too, build it first (below)
+../.venv/bin/python speed.py                   # how quick.
 ../.venv/bin/python ../teach/ngram.py          # the table of letters
 ../.venv/bin/python checks/sound.py . 12       # S and the hum. There are more in checks/, and each says how at the top
 ```
 
-And the first one:
-
-```sh
-cd ../first-chunter
-../.venv/bin/python make.py chunter.npz        # makes chunter.tap, the same as chunter-1.tap
-../.venv/bin/python check.py
-```
+The first Chunter's on [a branch of its own](https://github.com/danielvaughan/chunter/tree/chunter-1), with its own way to build it.
 
 **To make the model as well** you need [PyTorch](https://pytorch.org/) (I used 2.14.1): `.venv/bin/pip install torch`. [d24.pt](teach/d24.pt) is Chunter 2 as it was when it finished learning, before it was turned into whole numbers. In `teach`, `DEV=cpu ../.venv/bin/python export2.py d24.pt chunter2-again.npz` turns it into a model that makes the very same tape, and you don't need a graphics card. [lessons.sh](teach/lessons.sh) does everything from nothing, and you'll want one for that. Turn the venv on first, with `source .venv/bin/activate`. It won't come out exactly like mine, because a graphics card doesn't add up in the same order twice.
 
@@ -204,13 +198,11 @@ The drawings need matplotlib (`.venv/bin/pip install matplotlib`). Then it's `.v
 | --- | --- |
 | [chunter.tap](chunter.tap) | Chunter 2, the one to play with. It's the same file as on my site |
 | [chunter2/](chunter2/) | the Z80 code, the Python copy, the model's numbers (`chunter2.npz`), the checks and every try |
-| [first-chunter/](first-chunter/) | **the earlier one**, five times slower: its code, numbers, tape and checks |
+| [the chunter-1 branch](https://github.com/danielvaughan/chunter/tree/chunter-1) | **the earlier one**, five times slower: its code, numbers, tape and checks. It isn't in this folder any more |
 | [teach/](teach/) | how they learned: cutting up my words, the teachers, both students, and turning them into whole numbers |
 | [words/](words/) | my words, to read, and the same words cut into pieces (`tok768.json`), which is what the programs use |
 | [results/](results/) | what the checks and measurements said, as they printed it |
 | [pictures/](pictures/) | the pictures here, and the code that draws them |
-
-`ref.py`, `salt.py` and `chunter.asm` are in both Chunters' folders, and they're the same.
 
 **What isn't here:**
 

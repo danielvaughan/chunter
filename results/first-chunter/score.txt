@@ -1,0 +1,5 @@
+bits a letter
+the first half                1.6889
+the other half                1.7319
+both                          1.7125
+signs: 276,480

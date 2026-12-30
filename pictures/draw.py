@@ -60,8 +60,8 @@ def memory():
 # ---- learning
 def learning():
     f,a=plt.subplots(figsize=(10,4.4))
-    for n,l,c,off in(("first-chunter-log","the first Chunter",GREY,-15),("chunter2-log","Chunter 2",BLUE,9)):
-        q=[(int(m[1]),float(m[2])) for m in re.finditer(r"^\w+ (\d+) .*?held ([\d.]+)",open(f"{R}/teach/{n}.txt").read(),re.M) if int(m[1])>=500];x,y=zip(*q);a.plot(x,y,color=c,lw=2.2,marker="o" if c==BLUE else "s",ms=5);a.annotate(l,(x[-1],y[-1]),xytext=(0,off) if c==GREY else (10,0),textcoords="offset points",ha="right" if c==GREY else "left",va="center",color=c,weight="bold")
+    for n,l,c,off in(("results/first-chunter/training-log","the first Chunter",GREY,-15),("teach/chunter2-log","Chunter 2",BLUE,9)):
+        q=[(int(m[1]),float(m[2])) for m in re.finditer(r"^\w+ (\d+) .*?held ([\d.]+)",open(f"{R}/{n}.txt").read(),re.M) if int(m[1])>=500];x,y=zip(*q);a.plot(x,y,color=c,lw=2.2,marker="o" if c==BLUE else "s",ms=5);a.annotate(l,(x[-1],y[-1]),xytext=(0,off) if c==GREY else (10,0),textcoords="offset points",ha="right" if c==GREY else "left",va="center",color=c,weight="bold")
     a.set_ylim(1.65,2.0);a.set_xlim(0,14600);a.set_xlabel("lessons");a.set_ylabel("bits a letter\n(less is better)");a.grid(axis="y",color="#eeeeee");a.spines[["top","right"]].set_visible(False);a.set_title("How surprised it is by writing of mine it never practised on, as it learns",loc="left",fontsize=14);save(f,"learning")
 for x in(guess,head,byte,drawers,memory,learning):
     if len(sys.argv)<2 or x.__name__ in sys.argv[1:]:x()

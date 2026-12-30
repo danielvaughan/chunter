@@ -17,12 +17,9 @@ hotk.asm
 facek.asm
 *.sym
 chunter2/chunter2.tap
-first-chunter/chunter.tap
 chunter2/kept.json
 chunter2/try-*/
 chunter2/m-*.npz
-first-chunter/timing/*.asm
-first-chunter/timing/*.bin
 # made by the lessons, and big
 teach/teacher*.pt
 teach/dream*.pt
